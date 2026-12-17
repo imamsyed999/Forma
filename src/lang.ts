@@ -380,14 +380,21 @@ const arabic: Record<string, string> = {
   'Soniox rate limit reached. Retry in a moment.': 'بلغت Soniox حد الطلبات. أعد المحاولة بعد لحظات.',
   'Soniox returned no temporary key.': 'لم تُرجع Soniox مفتاحًا مؤقتًا.',
   'Speech recognition needs a provider in this browser.': 'يتطلب هذا المتصفح مزوّدًا للتعرّف على الصوت.',
-  'Browser speech API is available.': 'التعرّف على الصوت متاح في المتصفح.',
+  'Microphone access confirmed. Use Start speaking to check transcription.':
+    'تم تأكيد الوصول إلى الميكروفون. اختر «ابدأ التحدث» لاختبار النسخ الصوتي.',
   'HTTP service accepted an audio clip.': 'تم قبول المقطع الصوتي.',
   'Connected to speech service.': 'تم الاتصال بخدمة الصوت.',
   'Speech service unavailable': 'خدمة الصوت غير متاحة',
   'No browser transcription. Connect a speech service in settings or type below.':
     'المتصفح لا يدعم النسخ الصوتي. اربط خدمة صوت أو اكتب أدناه.',
-  'Microphone permission denied. Allow microphone access or type instead.':
-    'رُفض إذن الميكروفون. اسمح بالوصول أو استخدم الكتابة.',
+  'Microphone blocked. Allow Microphone in this site’s settings and in your device’s privacy settings, then reload.':
+    'الميكروفون محظور. اسمح باستخدامه في إعدادات الموقع وإعدادات الخصوصية على جهازك ثم أعد تحميل الصفحة.',
+  'The microphone works, but browser speech recognition is blocked. Allow speech recognition or choose another speech provider in Settings.':
+    'الميكروفون يعمل لكن التعرف على الكلام محظور في المتصفح. اسمح به أو اختر مزوّد صوت آخر في الإعدادات.',
+  'Cannot open the microphone. Check your input device and close other apps using it.':
+    'تعذّر تشغيل الميكروفون. تحقق من جهاز الإدخال وأغلق التطبيقات الأخرى التي تستخدمه.',
+  'Open Forma directly in a browser over HTTPS or localhost to use the microphone.':
+    'لاستخدام الميكروفون، افتح فورما مباشرةً في المتصفح عبر HTTPS أو localhost.',
   'Cannot access microphone. Allow microphone access or type instead.':
     'تعذر الوصول إلى الميكروفون. اسمح بالوصول أو استخدم الكتابة.',
   'Speech connection lost. Restart the microphone to reconnect.':

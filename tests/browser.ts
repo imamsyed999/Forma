@@ -4,9 +4,9 @@ import { stat } from 'node:fs/promises'
 const base = process.env.TEST_URL || 'http://127.0.0.1:3000'
 const b = await chromium.launch({
   executablePath: process.env.CHROME_BIN || '/usr/bin/chromium',
-  args: ['--no-sandbox'],
+  args: ['--no-sandbox', '--use-fake-device-for-media-stream'],
 })
-const p = await b.newPage({ viewport: { width: 1366, height: 850 } })
+const p = await b.newPage({ viewport: { width: 1366, height: 850 }, permissions: ['microphone'] })
 p.setDefaultTimeout(6500)
 const errors: string[] = []
 p.on('pageerror', (e) => errors.push(e.message))
@@ -28,7 +28,9 @@ const enter = async (s: string) => {
 try {
   await p.addInitScript(`(()=>{
  class Recognition{
- start(){
+ start(track){
+ if(track.kind!=='audio'||track.readyState!=='live') throw Error('Expected live microphone')
+ window.testTrack=track
  const event=(text,isFinal)=>({resultIndex:0,results:[{0:{transcript:text},isFinal}]})
  setTimeout(()=>this.onresult?.(event('Add a manager',false)),100)
  setTimeout(()=>this.onresult?.(event('Add a manager',true)),900)
@@ -123,6 +125,7 @@ try {
   await p.locator('.draft').first().waitFor()
   await p.locator('.draft').first().waitFor({ state: 'detached' })
   await click('Stop listening')
+  assert.equal(await p.evaluate(() => (window as any).testTrack.readyState), 'ended')
   await p.waitForSelector('[title="Saved"]')
   await click('Transcript')
   await p.locator('aside').getByText('Add a manager').waitFor()
