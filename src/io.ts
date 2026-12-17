@@ -69,27 +69,16 @@ const recognition = () =>
   typeof window === 'undefined'
     ? undefined
     : (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+export const browserSpeech = !!recognition()
 export function browserMode(c: Settings) {
   return c.speech === 'Browser' || !c.hasSpeechKey
 }
-const blockedMic =
-  'Microphone blocked. Allow Microphone in this site’s settings and in your device’s privacy settings, then reload.'
-const speechBlocked =
-  'The microphone works, but browser speech recognition is blocked. Allow speech recognition or choose another speech provider in Settings.'
-const micUnavailable = 'Cannot open the microphone. Check your input device and close other apps using it.'
 async function microphone() {
-  if (!navigator.mediaDevices?.getUserMedia)
-    throw Error('Open Forma directly in a browser over HTTPS or localhost to use the microphone.')
   try {
     return await navigator.mediaDevices.getUserMedia({
       audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
     })
-  } catch (error) {
-    if (error instanceof DOMException) {
-      if (['NotAllowedError', 'SecurityError'].includes(error.name)) throw Error(blockedMic)
-      if (['NotFoundError', 'NotReadableError', 'AbortError'].includes(error.name))
-        throw Error(micUnavailable)
-    }
+  } catch {
     throw Error('Cannot access microphone. Allow microphone access or type instead.')
   }
 }
@@ -410,10 +399,8 @@ export async function testMic(c: Settings) {
   if (c.speech === 'Soniox') return testSoniox()
   if (clipSpeech(c.speech) && !c.hasSpeechKey) throw Error('Enter a speech model and API key.')
   if (browserMode(c)) {
-    if (!recognition()) throw Error('Speech recognition needs a provider in this browser.')
-    const stream = await microphone()
-    stream.getTracks().forEach((track) => track.stop())
-    return 'Microphone access confirmed. Use Start speaking to check transcription.'
+    if (!browserSpeech) throw Error('Speech recognition needs a provider in this browser.')
+    return 'Browser speech API is available.'
   }
   if (clipSpeech(c.speech)) {
     await api('speech', wave([new Int16Array(24000)]))
@@ -437,27 +424,14 @@ export async function testMic(c: Settings) {
 export async function listen(c: Settings, cb: Callbacks, context?: SpeechContext) {
   if (c.speech === 'Soniox' && !browserMode(c)) return sonioxListen(cb, context)
   if (browserMode(c)) {
-    const Recognition = recognition()
-    if (!Recognition)
+    if (!browserSpeech)
       throw Error('No browser transcription. Connect a speech service in settings or type below.')
-    const rec = new Recognition()
-    let stream: MediaStream | undefined
-    let ended = false
-    const release = () => {
-      stream?.getTracks().forEach((track) => track.stop())
-      stream = undefined
-    }
-    const finish = () => {
-      if (ended) return
-      ended = true
-      release()
-      cb.done()
-    }
+    const Recognition = recognition(),
+      rec = new Recognition()
     rec.continuous = true
     rec.interimResults = true
     rec.lang = c.language || (document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-US')
     rec.onresult = (event: any) => {
-      if (ended) return
       let current = ''
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const r = event.results[i]
@@ -466,38 +440,17 @@ export async function listen(c: Settings, cb: Callbacks, context?: SpeechContext
       }
       cb.partial(current)
     }
-    rec.onerror = ({ error }: { error: string }) => {
-      if (ended) return
-      if (error === 'not-allowed' || error === 'service-not-allowed') cb.error(speechBlocked)
-      else if (error === 'audio-capture') cb.error(micUnavailable)
-      else if (error !== 'aborted')
-        cb.error('Browser transcription unavailable (' + error + '). Connect a speech provider in Settings.')
-      finish()
+    rec.onerror = (e: any) => {
+      if (e.error !== 'aborted')
+        cb.error(
+          e.error === 'not-allowed'
+            ? 'Microphone permission denied. Allow microphone access or type instead.'
+            : 'Browser transcription unavailable (' + e.error + '). Connect a speech provider in Settings.',
+        )
     }
-    rec.onend = finish
-    // Request access on the click. Older recognizers ignore the optional audio track.
-    // Return the stop handler immediately so Stop also cancels a pending permission prompt.
-    void microphone()
-      .then((input) => {
-        stream = input
-        if (ended) return release()
-        rec.start(input.getAudioTracks()[0])
-      })
-      .catch((error) => {
-        if (ended) return
-        cb.error(error.name === 'NotAllowedError' ? speechBlocked : error.message)
-        finish()
-      })
-    return () => {
-      if (ended) return
-      if (!stream) return finish()
-      // Preserve final words delivered between stop() and the end event.
-      try {
-        rec.stop()
-      } finally {
-        release()
-      }
-    }
+    rec.onend = cb.done
+    rec.start()
+    return () => rec.stop()
   }
   const audio = new AudioContext({ sampleRate: 24000 })
   const stream = await microphone().catch((e) => {
