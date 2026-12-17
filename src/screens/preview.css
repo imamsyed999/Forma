@@ -1,0 +1,2247 @@
+/* The click-through prototype: the designed app drawn as a real web app over the editor. Every class starts with
+   "pv" so the editor's own rules (.row, .btn, .tabs…) never reach it. */
+.proto {
+  --pv-line: #e7e8ef;
+  --pv-soft: #f6f7fa;
+  --pv-ink: #1c2031;
+  --pv-muted: #6b7186;
+  --pv-tint: #f1edff;
+  --pv-deep: #4f2fd0;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  background: #f6f7fb;
+  color: var(--pv-ink);
+  font-size: 14px;
+  outline: none;
+  animation: pvIn 0.18s ease-out;
+}
+@keyframes pvIn {
+  from {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+}
+.proto select {
+  width: auto;
+}
+.proto input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--purple);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.proto p {
+  margin: 0;
+}
+.pvGrow {
+  flex: 1;
+}
+.pvMuted {
+  color: var(--pv-muted);
+  font-size: 12.5px;
+}
+.pvHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[dir='rtl'] .proto .pvFlip {
+  transform: scaleX(-1);
+}
+
+/* Sidebar */
+.pvSide {
+  width: 248px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 12px 14px;
+  background: white;
+  border-inline-end: 1px solid var(--pv-line);
+}
+.pvBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 16px;
+  min-width: 0;
+}
+.pvBrand b {
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pvBrand.center {
+  justify-content: center;
+  padding: 0 0 6px;
+}
+.pvLogo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #8064f6, #5a34e0);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 2px 6px #5a34e03a;
+}
+.pvNav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.proto .pvNav button {
+  width: 100%;
+  height: 38px;
+  flex: none;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 0 11px;
+  color: #4a5068;
+  font-weight: 520;
+  text-align: start;
+}
+.proto .pvNav button:hover {
+  background: #f4f4f9;
+}
+.pvNav button svg {
+  color: #8d92a5;
+}
+.proto .pvNav button.on {
+  background: var(--pv-tint);
+  color: var(--pv-deep);
+  font-weight: 610;
+}
+.pvNav button.on svg {
+  color: var(--purple);
+}
+.pvNav button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pvNav .pvMuted {
+  padding: 8px 11px;
+}
+.pvUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 8px 0;
+  border-top: 1px solid var(--pv-line);
+  min-width: 0;
+}
+.pvUser div {
+  min-width: 0;
+}
+.pvUser div > b,
+.pvUser div > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pvUser div > b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.pvUser div > span {
+  font-size: 12px;
+  color: var(--pv-muted);
+}
+
+/* Top bar */
+.pvMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.pvTop {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: white;
+  border-bottom: 1px solid var(--pv-line);
+}
+.pvMode {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--pv-tint);
+  color: var(--purple);
+}
+.pvBurger {
+  display: none !important;
+}
+.pvCrumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--pv-muted);
+  white-space: nowrap;
+}
+.pvCrumbs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  flex: none;
+}
+.pvCrumbs span.last {
+  flex: 0 1 auto;
+}
+.pvCrumbs svg {
+  color: #b0b4c3;
+}
+.proto .pvCrumbs button {
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: var(--pv-muted);
+  font-weight: 500;
+}
+.pvCrumbs b {
+  padding: 0 6px;
+  color: var(--pv-ink);
+  font-weight: 620;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.proto label.pvRole {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 4px 0 10px;
+  padding-inline: 10px 4px;
+  border: 1px solid #e0e2eb;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 520;
+  color: var(--pv-muted);
+  flex: none;
+}
+.proto .pvRole select {
+  height: 30px;
+  max-width: 200px;
+  padding: 0 4px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font-weight: 620;
+  color: var(--pv-ink);
+  cursor: pointer;
+}
+.pvScroll {
+  flex: 1;
+  overflow: auto;
+  container-type: inline-size;
+}
+.pvPage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 26px 32px 56px;
+}
+.pvHead {
+  margin-bottom: 20px;
+}
+/* Create and edit pages read better at a form's width than stretched across a wide screen. */
+.pvPage.narrow {
+  max-width: 860px;
+}
+.pvHead h1 {
+  font-size: 23px;
+  font-weight: 690;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+.pvHead p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--pv-muted);
+}
+.pvBanner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: #fff7e6;
+  border: 1px solid #f3dfb2;
+  color: #85580a;
+  font-size: 13px;
+}
+
+/* Buttons */
+.proto .pvBtn {
+  height: 34px;
+  padding: 0 13px;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.proto .pvIconBtn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.proto .pvPrimary {
+  background: var(--purple);
+  border-color: #5f3ae9;
+  color: white;
+  box-shadow:
+    0 1px 2px #4524b230,
+    inset 0 1px #ffffff26;
+}
+.proto .pvPrimary:hover {
+  background: #5935d6;
+}
+.proto .pvSecondary {
+  background: white;
+  border-color: #dfe1ea;
+  color: #363a50;
+  box-shadow: 0 1px 2px #1c194608;
+}
+.proto .pvSecondary:hover {
+  background: #f8f8fc;
+  border-color: #cbcfdf;
+}
+.proto .pvGhost {
+  background: transparent;
+  color: #50566b;
+}
+.proto .pvGhost:hover {
+  background: #f2f2f8;
+  color: var(--pv-ink);
+}
+.proto .pvDanger {
+  background: white;
+  border-color: #f0d2d9;
+  color: #c53555;
+}
+.proto .pvDanger:hover {
+  background: #fff4f6;
+}
+.proto .pvIconBtn.pvDanger {
+  background: transparent;
+  border-color: transparent;
+}
+.proto .pvIconBtn.pvDanger:hover {
+  background: #fff0f3;
+}
+.proto .pvClose {
+  border-color: #e0e2eb;
+  background: white;
+  color: #363a50;
+  flex: none;
+}
+
+/* Badges, avatars and cell values */
+.pvBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 570;
+  white-space: nowrap;
+}
+.pvBadge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pvBadge.blue,
+.pvEvent.blue {
+  background: #e9f1fe;
+  color: #1f5fbf;
+}
+.pvBadge.amber,
+.pvEvent.amber {
+  background: #fdf2da;
+  color: #915d00;
+}
+.pvBadge.green,
+.pvEvent.green {
+  background: #e3f5e8;
+  color: #1c7339;
+}
+.pvBadge.gray,
+.pvEvent.gray {
+  background: #eff0f4;
+  color: #565b6e;
+}
+.pvBadge.violet,
+.pvEvent.violet {
+  background: #efe9ff;
+  color: #5432d2;
+}
+.pvBadge.rose,
+.pvEvent.rose {
+  background: #fde8ec;
+  color: #bb2f4b;
+}
+.pvDot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #8d92a5;
+}
+.pvDot.blue {
+  background: #3b7de8;
+}
+.pvDot.amber {
+  background: #e8a317;
+}
+.pvDot.green {
+  background: #2f9e58;
+}
+.pvDot.violet {
+  background: #6945ee;
+}
+.pvDot.rose {
+  background: #dc4664;
+}
+.pvChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #f1f2f6;
+  color: #44495e;
+  font-size: 12px;
+  font-weight: 530;
+  white-space: nowrap;
+}
+.pvTags {
+  display: inline-flex;
+  gap: 4px;
+}
+.pvAvatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 650;
+  line-height: 1;
+}
+.pvWho {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pvThumb {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
+  color: #ffffffd9;
+  vertical-align: middle;
+}
+.pvStars {
+  display: inline-flex;
+  gap: 1px;
+  color: #d5d8e2;
+  vertical-align: middle;
+}
+.pvStars .on {
+  color: #f2a600;
+  fill: #f2a600;
+}
+.proto .pvStars button {
+  padding: 3px;
+  border-radius: 6px;
+}
+.pvBool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pv-muted);
+}
+.pvBool.yes {
+  color: #1c7339;
+}
+.pvLink {
+  color: #5b3bd6;
+}
+.pvNum {
+  font-variant-numeric: tabular-nums;
+}
+.pvFile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #44495e;
+}
+.pvClamp {
+  display: inline-block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.pvNone {
+  color: #b4b8c6;
+}
+.proto .pvCellLink {
+  height: auto;
+  padding: 0;
+  color: #5b3bd6;
+  font-weight: 560;
+  border-radius: 4px;
+  text-decoration: underline transparent;
+}
+.proto .pvCellLink:hover {
+  background: transparent;
+  text-decoration-color: currentColor;
+}
+
+/* Grid and cards */
+.pvGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.pvCell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pvCell > * {
+  flex: 1;
+}
+.pvCell.s3 {
+  grid-column: span 3;
+}
+.pvCell.s4 {
+  grid-column: span 4;
+}
+.pvCell.s6 {
+  grid-column: span 6;
+}
+.pvCell.s8 {
+  grid-column: span 8;
+}
+.pvCell.s12 {
+  grid-column: span 12;
+}
+@container (max-width: 920px) {
+  .pvCell.s3,
+  .pvCell.s4 {
+    grid-column: span 6;
+  }
+  .pvCell.s8 {
+    grid-column: span 12;
+  }
+}
+@container (max-width: 620px) {
+  .pvCell.s3,
+  .pvCell.s4,
+  .pvCell.s6,
+  .pvCell.s8 {
+    grid-column: span 12;
+  }
+}
+.pvCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px #1c194607,
+    0 4px 14px #26215408;
+}
+.pvCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+.pvCardTitle {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.pvCardTitle h3 {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.pvCardTitle p {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--pv-muted);
+}
+.pvCardTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.proto .pvSelect {
+  height: 32px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  font-weight: 540;
+  border-radius: 8px;
+  border-color: #e0e2eb;
+  color: #363a50;
+  cursor: pointer;
+}
+.pvEmptyNote {
+  padding: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--pv-muted);
+}
+.pvDraft .pvCard,
+.pvDialog.pvDraft {
+  border-style: dashed;
+  opacity: 0.7;
+}
+.proto .pvNav button.pvDraft {
+  opacity: 0.6;
+  outline: 1.5px dashed #c6b9f7;
+  outline-offset: -2px;
+}
+
+/* KPI cards */
+.pvKpiCard {
+  gap: 10px;
+}
+.pvKpiCard:has(.pvTile.click):hover {
+  border-color: #cfc3f9;
+}
+.pvTile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.pvTile.click {
+  cursor: pointer;
+}
+.pvTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.pvTiles .pvTile {
+  padding: 14px;
+  border: 1px solid var(--pv-line);
+  border-radius: 12px;
+}
+.pvTiles .pvTile.click:hover {
+  border-color: #cfc3f9;
+}
+.pvKpiHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #575c71;
+}
+.pvKpiHead > span {
+  flex: 1;
+  min-width: 0;
+}
+.pvKpiHead .pvSelect {
+  height: 28px;
+  font-size: 12px;
+}
+.pvKpiIcon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--pv-tint);
+  color: var(--purple);
+}
+.pvKpiRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pvKpiValue {
+  font-size: 28px;
+  font-weight: 690;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pvSpark {
+  flex: none;
+}
+.pvSpark path {
+  stroke: #2f9e58;
+}
+.pvSpark.bad path {
+  stroke: #d6455d;
+}
+.pvKpiFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--pv-muted);
+}
+.pvTrend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 7px 2px 5px;
+  padding-inline: 5px 7px;
+  border-radius: 999px;
+  font-weight: 620;
+}
+.pvTrend.good {
+  background: #e4f5ea;
+  color: #18723f;
+}
+.pvTrend.bad {
+  background: #fdebee;
+  color: #bb2f4b;
+}
+.pvHint {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--pv-muted);
+}
+.pvKpiTools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Charts */
+.pvChart {
+  min-width: 0;
+  position: relative;
+}
+.pvSvg {
+  display: block;
+  overflow: visible;
+}
+.pvSvg text,
+.pvRound text {
+  font-family: inherit;
+}
+.pvTick {
+  font-size: 11px;
+  fill: #767b8f;
+}
+.pvTick.strong {
+  font-size: 12px;
+  font-weight: 560;
+  fill: #393e54;
+}
+.pvAxisTitle {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #767b8f;
+}
+line.pvGridline {
+  stroke: #eceef3;
+}
+line.pvBase {
+  stroke: #c5c8d5;
+}
+.pvMark {
+  transition: opacity 0.15s;
+}
+.pvMark:hover {
+  opacity: 0.78;
+}
+.pvLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #4a5068;
+}
+.pvLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pvLegend i,
+.pvLegendList i {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 3px;
+}
+.pvRound {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 4px 0;
+}
+.pvRound.narrow {
+  flex-direction: column;
+  align-items: stretch;
+}
+.pvRound.narrow svg {
+  align-self: center;
+}
+.pvLegendList {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.pvLegendList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pvLegendList span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #44495e;
+}
+.pvLegendList b {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+.pvDonutValue {
+  font-size: 20px;
+  font-weight: 690;
+  fill: var(--pv-ink);
+}
+
+/* Tables and lists */
+.pvTableCard {
+  padding: 0;
+  gap: 0;
+}
+.pvTableCard > .pvCardHead {
+  padding: 16px 18px 14px;
+}
+.pvTableCard > .pvToolbar {
+  padding: 0 18px 14px;
+}
+.pvTableCard > .pvToolbar.pvBulk {
+  margin: 0 12px 12px;
+  padding: 8px 10px;
+}
+.pvTableCard > .pvEmptyNote {
+  padding: 0 18px 18px;
+}
+.pvToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pvBulk {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f5f2ff;
+  border: 1px solid #e4dcfd;
+}
+.pvBulk b {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--pv-deep);
+  margin-inline-end: 4px;
+}
+.proto label.pvSearch {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  min-width: 220px;
+  padding: 0 10px;
+  border: 1px solid #dfe1ea;
+  border-radius: 9px;
+  background: white;
+  color: #8a8fa2;
+  font-weight: 470;
+}
+.proto label.pvSearch:focus-within {
+  border-color: #977ff3;
+  box-shadow: 0 0 0 3px #7e59ff14;
+}
+.proto .pvSearch input {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  color: var(--pv-ink);
+}
+.proto .pvChipSelect {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #dfe1ea;
+  border-radius: 9px;
+  background: white;
+  font-size: 13px;
+  font-weight: 530;
+  color: #363a50;
+  cursor: pointer;
+}
+.proto .pvChipSelect.on {
+  background: var(--pv-tint);
+  border-color: #cbbdf9;
+  color: var(--pv-deep);
+}
+.proto .pvChipBtn {
+  height: 34px;
+  padding: 0 12px;
+  gap: 6px;
+  border: 1px dashed #cfd2de;
+  border-radius: 9px;
+  background: white;
+  font-size: 13px;
+  font-weight: 530;
+  color: #4a5068;
+}
+.pvTableWrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--pv-line);
+}
+.pvTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+.pvTable th {
+  padding: 10px 14px;
+  background: #fafbfd;
+  border-bottom: 1px solid var(--pv-line);
+  text-align: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7186;
+  white-space: nowrap;
+}
+.pvTable td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #eff0f5;
+  white-space: nowrap;
+  vertical-align: middle;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pvTable tr:last-child td {
+  border-bottom: 0;
+}
+.pvTable th:first-child,
+.pvTable td:first-child {
+  padding-inline-start: 18px;
+}
+.pvTable th:last-child,
+.pvTable td:last-child {
+  padding-inline-end: 18px;
+}
+.pvTable .end {
+  text-align: end;
+}
+.pvTable tr.click {
+  cursor: pointer;
+}
+.pvTable tbody tr:hover td {
+  background: #fafaff;
+}
+.pvTable tr.picked td {
+  background: #f6f3ff;
+}
+.pvTable .pvCheck {
+  width: 36px;
+  padding-inline-end: 0;
+}
+.proto .pvSort {
+  height: auto;
+  padding: 0;
+  gap: 4px;
+  border-radius: 4px;
+  font: inherit;
+  color: inherit;
+}
+.proto .pvSort:hover {
+  background: transparent;
+  color: var(--pv-ink);
+}
+.pvSort svg {
+  opacity: 0.45;
+}
+.pvSort.on {
+  color: var(--pv-ink);
+}
+.pvSort.on svg {
+  opacity: 1;
+  color: var(--purple);
+}
+.pvTable .end .pvSort {
+  flex-direction: row-reverse;
+}
+.pvTable .pvActsCol {
+  width: 1%;
+  text-align: end;
+  overflow: visible;
+}
+.pvRowBtns {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.pvRowBtns .pvIconBtn.pvGhost {
+  color: #737891;
+}
+.pvRowBtns .pvIconBtn.pvGhost:hover {
+  color: var(--pv-deep);
+  background: var(--pv-tint);
+}
+.proto .pvRowBtns .pvBtn {
+  height: 30px;
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+.pvMenuWrap {
+  position: relative;
+}
+.pvMenu {
+  position: absolute;
+  top: 34px;
+  inset-inline-end: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 4px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px #1c203122;
+}
+.proto .pvMenu .pvBtn {
+  width: 100%;
+  justify-content: flex-start;
+}
+.pvEmptyRow {
+  padding: 28px !important;
+  text-align: center !important;
+  color: var(--pv-muted);
+}
+.pvPager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--pv-line);
+}
+.pvPager.center {
+  justify-content: center;
+}
+.pvCard:not(.pvTableCard) > .pvPager {
+  margin: 0 -18px -18px;
+}
+.pvPages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.proto .pvPageBtn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #e2e4ec;
+  border-radius: 8px;
+  background: white;
+  font-size: 13px;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+}
+.proto .pvPageBtn.on {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+.pvGap {
+  padding: 0 4px;
+  color: var(--pv-muted);
+}
+.pvList {
+  margin: 0 -18px;
+  padding: 0;
+  list-style: none;
+}
+.pvList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid #eff0f5;
+}
+.pvList li.click {
+  cursor: pointer;
+}
+.pvList li:hover {
+  background: #fafaff;
+}
+.pvListMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pvListMain b,
+.pvListMain span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pvListMain b {
+  font-size: 13.5px;
+  font-weight: 610;
+}
+.pvListMain span {
+  font-size: 12.5px;
+  color: var(--pv-muted);
+}
+.pvListEnd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Forms and details */
+.pvForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.pvForm.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+.pvField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.pvField.wide {
+  grid-column: 1 / -1;
+}
+.proto .pvField > label {
+  flex-direction: row;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 580;
+  color: #2f3347;
+}
+.pvReq {
+  color: #d0364f;
+}
+.proto .pvField input:not([type='checkbox']),
+.proto .pvField select,
+.proto .pvField textarea {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-color: #dcdee8;
+  font-size: 13.5px;
+}
+.proto .pvField textarea {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+.proto .pvField.readonly input,
+.proto .pvField.readonly textarea,
+.proto .pvField select:disabled {
+  background: #f6f7fa;
+  color: #5b6074;
+}
+.pvHelp {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--pv-muted);
+}
+.pvAffix {
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+  border: 1px solid #dcdee8;
+  border-radius: 9px;
+  background: white;
+  overflow: hidden;
+}
+.pvAffix:focus-within {
+  border-color: #977ff3;
+  box-shadow: 0 0 0 3px #7e59ff14;
+}
+.proto .pvField .pvAffix input {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1;
+}
+.pvAffix span {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  background: #f6f7fa;
+  color: #5b6074;
+  font-size: 13px;
+  font-weight: 540;
+}
+.pvAffix span:first-child {
+  border-inline-end: 1px solid #e6e7ee;
+}
+.pvAffix span:last-child {
+  border-inline-start: 1px solid #e6e7ee;
+}
+.pvToggleField {
+  justify-content: center;
+}
+.proto label.pvSwitch {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 580;
+  color: #2f3347;
+  cursor: pointer;
+  min-height: 40px;
+  position: relative;
+}
+.proto .pvSwitch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pvSwitch i {
+  width: 36px;
+  height: 20px;
+  flex: none;
+  position: relative;
+  border-radius: 999px;
+  background: #d5d8e2;
+  transition: background 0.15s;
+}
+.pvSwitch i::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #0003;
+  transition: inset-inline-start 0.15s;
+}
+.pvSwitch input:checked + i {
+  background: var(--purple);
+}
+.pvSwitch input:checked + i::after {
+  inset-inline-start: 18px;
+}
+.pvSwitch input:focus-visible + i {
+  outline: 2px solid #8f76f4;
+  outline-offset: 2px;
+}
+.pvTagPick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proto .pvTagPick .pvChip {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px dashed #d3d6e2;
+  background: white;
+  font-weight: 530;
+}
+.proto .pvTagPick .pvChip.on {
+  border-style: solid;
+  border-color: #cbbdf9;
+  background: var(--pv-tint);
+  color: var(--pv-deep);
+}
+.proto .pvDrop {
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border: 1.5px dashed #d0d3df;
+  border-radius: 12px;
+  background: #fafbfd;
+  color: var(--pv-muted);
+  font-weight: 480;
+  white-space: normal;
+}
+.pvDrop b {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pvDrop span {
+  font-size: 12px;
+}
+.pvFormFoot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #eff0f5;
+}
+.pvDl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+.pvDl.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+.pvDl > div {
+  display: grid;
+  grid-template-columns: minmax(100px, min(220px, 38%)) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #eff0f5;
+}
+.pvDl dt {
+  font-size: 13px;
+  font-weight: 520;
+  color: var(--pv-muted);
+}
+.pvDl dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+
+/* Kanban */
+.pvLanes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.pvLane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 140px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--pv-soft);
+}
+.pvLaneHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 4px;
+  font-size: 13px;
+}
+.pvLaneHead b {
+  flex: 1;
+  font-weight: 620;
+}
+.pvLaneHead.click {
+  cursor: pointer;
+}
+.pvCount {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5b6074;
+}
+.pvKCard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px #1c194608;
+  font-size: 13px;
+}
+.pvKCard b {
+  font-weight: 610;
+}
+.pvKCard.click {
+  cursor: pointer;
+}
+.pvKCard.click:hover {
+  border-color: #cfc3f9;
+}
+.pvKMeta {
+  font-size: 12.5px;
+  color: #4a5068;
+}
+.pvKFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--pv-muted);
+}
+
+/* Calendar */
+.pvMonth {
+  font-size: 14px;
+  font-weight: 650;
+  margin-inline-end: 4px;
+}
+.pvCal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--pv-line);
+  border: 1px solid var(--pv-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pvWeekday {
+  padding: 8px 4px;
+  background: #fafbfd;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pv-muted);
+}
+.pvDay {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  min-height: 94px;
+  padding: 6px;
+  background: white;
+}
+.pvDay.out {
+  background: #fbfbfd;
+}
+.pvDayNo {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5068;
+  font-variant-numeric: tabular-nums;
+}
+.pvDay.today .pvDayNo {
+  background: var(--purple);
+  color: white;
+}
+.proto .pvEvent {
+  width: 100%;
+  height: 22px;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 560;
+  overflow: hidden;
+  text-align: start;
+}
+.pvEvent span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.pvEvent .pvEventTime {
+  flex: none;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+.pvMoreEvents {
+  padding: 0 6px;
+  font-size: 11px;
+  color: var(--pv-muted);
+}
+@container (max-width: 620px) {
+  .pvDay {
+    min-height: 58px;
+    padding: 4px;
+  }
+  .proto .pvEvent {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+  }
+  .pvEvent span,
+  .pvMoreEvents {
+    display: none;
+  }
+}
+
+/* Timeline */
+.pvFeed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pvFeed li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+.pvFeed li.click {
+  cursor: pointer;
+}
+.pvFeed li::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 4px;
+  inset-inline-start: 14px;
+  width: 2px;
+  border-radius: 1px;
+  background: #eceef3;
+}
+.pvFeed li:last-child {
+  padding-bottom: 0;
+}
+.pvFeed li:last-child::before {
+  display: none;
+}
+.pvFeed li > div {
+  min-width: 0;
+}
+.pvFeedLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.pvFeed li > div {
+  flex: 1;
+}
+.pvFeed p {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #3d4258;
+}
+.pvFeed p b {
+  color: var(--pv-ink);
+  font-weight: 620;
+}
+.pvFeedCells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 4px;
+  font-size: 12.5px;
+}
+
+/* Map and media */
+.pvMap {
+  position: relative;
+  flex: 1;
+  min-height: 250px;
+  border: 1px solid var(--pv-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pvMap > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.pvRoad {
+  stroke: white;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.pvRoad.main {
+  stroke: #fff3d6;
+  stroke-width: 11;
+}
+.pvPin {
+  cursor: pointer;
+}
+.pvPin path {
+  fill: var(--purple);
+  stroke: white;
+  stroke-width: 1.5;
+}
+.pvPin text {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 620;
+  fill: #2f3347;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+}
+.pvZoom {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px #1c203114;
+  overflow: hidden;
+}
+.proto .pvZoom button {
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+}
+.pvMedia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.proto .pvMediaTile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  color: #ffffffeb;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+  text-shadow: 0 1px 2px #0003;
+}
+.pvCaption {
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ffffffe0;
+  color: var(--pv-ink);
+  font-weight: 580;
+  text-shadow: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.proto .pvMediaTile.file .pvCaption {
+  background: transparent;
+}
+.proto .pvMediaTile.file {
+  background: var(--pv-soft);
+  border: 1px solid var(--pv-line);
+  color: #5b6074;
+  text-shadow: none;
+}
+
+/* Text, bars, tabs, steps */
+.pvText {
+  padding: 4px 2px;
+}
+.pvText h2 {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+.pvText p,
+.pvText ul {
+  margin-top: 6px;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4a5068;
+}
+.pvText ul {
+  margin-bottom: 0;
+  padding-inline-start: 18px;
+}
+.pvSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 560px;
+}
+.pvSkeleton i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: #eceef3;
+}
+.pvSkeleton i:nth-child(2) {
+  width: 92%;
+}
+.pvSkeleton i:nth-child(3) {
+  width: 58%;
+}
+.pvTextActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pvBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px #1c194607;
+}
+.pvBar.bare {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.pvLanding .pvBar.bare {
+  justify-content: center;
+}
+.pvLanding .pvBar.bare .pvGrow {
+  display: none;
+}
+.pvBarTitle {
+  font-size: 14px;
+  font-weight: 620;
+  padding-inline-start: 4px;
+}
+.pvTabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--pv-line);
+}
+.proto .pvTabs button {
+  height: 40px;
+  margin-bottom: -1px;
+  padding: 0 14px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--pv-muted);
+  font-weight: 560;
+}
+.proto .pvTabs button:hover {
+  background: transparent;
+  color: var(--pv-ink);
+}
+.proto .pvTabs button.on {
+  color: var(--pv-deep);
+  border-bottom-color: var(--purple);
+}
+.pvSteps {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.pvSteps li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.pvSteps li::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  min-width: 12px;
+  border-radius: 1px;
+  background: #e1e3ec;
+}
+.pvSteps li:last-child {
+  flex: none;
+}
+.pvSteps li:last-child::after {
+  display: none;
+}
+.pvSteps li.done::after {
+  background: var(--purple);
+}
+.proto .pvSteps button {
+  height: auto;
+  padding: 0;
+  gap: 8px;
+  color: var(--pv-muted);
+  font-size: 13px;
+  font-weight: 560;
+  min-width: 0;
+}
+.proto .pvSteps button:hover {
+  background: transparent;
+}
+.pvSteps button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pvSteps i {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #d5d8e3;
+  background: white;
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.proto .pvSteps .on button {
+  color: var(--pv-ink);
+}
+.pvSteps .on i {
+  border-color: var(--purple);
+  color: var(--purple);
+  box-shadow: 0 0 0 4px #6945ee1a;
+}
+.pvSteps .done i {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+.pvWizardNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 12px;
+}
+.pvRowGap {
+  display: flex;
+  gap: 8px;
+}
+
+/* Sign-in and landing pages */
+.pvAuth {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  background:
+    radial-gradient(circle at 25% 0%, #ece6ff 0, transparent 50%),
+    radial-gradient(circle at 90% 100%, #e6f0ff 0, transparent 45%), #f6f7fb;
+}
+.pvAuthCard {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--pv-line);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px #2621541a;
+}
+.pvAuthCard h1 {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 690;
+  letter-spacing: -0.4px;
+}
+.pvAuthCard .pvLead {
+  text-align: center;
+}
+.pvLead {
+  font-size: 13.5px;
+  color: var(--pv-muted);
+}
+.pvAuthBody {
+  margin-top: 14px;
+}
+.pvAuthBody .pvGrid {
+  gap: 12px;
+}
+.pvAuthBody .pvCard {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.pvAuthBody .pvFormFoot {
+  padding-top: 4px;
+  border-top: 0;
+}
+.proto .pvAuthBody .pvFormFoot .pvPrimary {
+  flex: 1;
+  height: 40px;
+}
+.pvLanding {
+  min-height: 100%;
+  background: white;
+}
+.pvSiteNav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--pv-line);
+}
+.pvSiteNav .pvBrand {
+  padding: 0;
+}
+.pvHero {
+  padding: 64px 24px 44px;
+  text-align: center;
+  background: linear-gradient(180deg, #f4f0ff, #ffffff);
+}
+.pvHero h1 {
+  font-size: 40px;
+  font-weight: 720;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+.pvHero p {
+  max-width: 600px;
+  margin: 12px auto 0;
+  font-size: 17px;
+  color: #5b6074;
+}
+
+/* Empty states, dialogs, toasts */
+.pvEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  text-align: center;
+}
+.pvEmpty h2 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.pvEmpty p {
+  font-size: 13.5px;
+  color: var(--pv-muted);
+}
+.pvEmptyIcon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border-radius: 16px;
+  background: var(--pv-tint);
+  color: var(--purple);
+}
+.pvBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #1c203161;
+  animation: pvFade 0.15s ease-out;
+}
+@keyframes pvFade {
+  from {
+    opacity: 0;
+  }
+}
+.pvDialog {
+  width: min(600px, 100%);
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px #1c203145;
+  animation: pvIn 0.18s ease-out;
+}
+.pvDialogHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  padding-inline: 20px 14px;
+  background: white;
+  border-bottom: 1px solid var(--pv-line);
+}
+.pvDialogHead h2 {
+  font-size: 17px;
+}
+.pvDialogBody {
+  padding: 18px 20px 20px;
+}
+/* Inside a dialog the blocks drop their card chrome: the dialog is the card. */
+.pvDialogBody .pvCard {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.pvBackdrop.top {
+  z-index: 11;
+}
+.pvAsk {
+  width: min(400px, 100%);
+  padding: 22px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px #1c203145;
+  animation: pvIn 0.15s ease-out;
+}
+.pvAsk p {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pv-ink);
+  margin-bottom: 18px;
+}
+.pvAsk .pvFormFoot {
+  padding-top: 0;
+  border-top: 0;
+}
+.pvDialogBody > .pvLead {
+  margin-bottom: 14px;
+}
+.pvDialogBody .pvEmpty {
+  padding: 28px 12px;
+}
+.pvToast {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(90%, 520px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #26223c;
+  color: white;
+  font-size: 13px;
+  box-shadow: 0 10px 30px #1c203140;
+  transform: translateX(-50%);
+  animation: pvToast 0.2s ease-out;
+}
+.pvToast svg {
+  color: #b9a8ff;
+  flex: none;
+}
+@keyframes pvToast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+.pvScrim {
+  display: none;
+}
+
+/* Phones: the sidebar becomes a drawer and every block takes the full width. */
+@media (max-width: 759px) {
+  .pvSide {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 9;
+    width: min(280px, 84vw);
+    box-shadow: 0 0 40px #1c203130;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease-out;
+  }
+  [dir='rtl'] .pvSide {
+    transform: translateX(105%);
+  }
+  .proto.drawer .pvSide {
+    transform: none;
+  }
+  .pvScrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: #1c203140;
+  }
+  .pvBurger {
+    display: inline-flex !important;
+  }
+  .pvTop {
+    height: 52px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .pvMode,
+  .pvRole > span,
+  .pvRole > svg,
+  .pvBack span,
+  .pvClose span {
+    display: none;
+  }
+  .proto .pvBack,
+  .proto .pvClose {
+    width: 34px;
+    padding: 0;
+  }
+  .proto label.pvRole {
+    padding-inline: 4px;
+  }
+  .proto .pvRole select {
+    max-width: 112px;
+  }
+  .pvCrumbs span:not(.last) {
+    display: none;
+  }
+  .pvCrumbs .last svg {
+    display: none;
+  }
+  .pvPage {
+    padding: 18px 14px 40px;
+  }
+  .pvHead h1 {
+    font-size: 20px;
+  }
+  .pvGrid {
+    gap: 12px;
+  }
+  .pvCard {
+    padding: 14px;
+  }
+  .pvCard:not(.pvTableCard) > .pvPager {
+    margin: 0 -14px -14px;
+  }
+  .pvList {
+    margin: 0 -14px;
+  }
+  .pvList li {
+    padding: 12px 14px;
+  }
+  .pvTableCard > .pvCardHead {
+    padding: 14px 14px 12px;
+  }
+  .pvTableCard > .pvToolbar {
+    padding: 0 14px 12px;
+  }
+  .proto label.pvSearch {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .pvForm.two,
+  .pvDl.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pvSteps span {
+    display: none;
+  }
+  .pvSiteNav {
+    padding: 12px 16px;
+  }
+  .pvHero {
+    padding: 40px 18px 28px;
+  }
+  .pvHero h1 {
+    font-size: 28px;
+  }
+  .pvAuthCard {
+    padding: 24px 20px;
+  }
+  .pvBackdrop {
+    padding: 12px;
+  }
+}

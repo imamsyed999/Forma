@@ -1,0 +1,93 @@
+/* The Operations | Screens switch and the empty Screens canvas. The screens canvas has its own sheet. */
+.tabs .sep {
+  width: 1px;
+  height: 20px;
+  background: #dcdfe8;
+  margin: 0 3px;
+}
+.tabs button {
+  position: relative;
+}
+.tabs .unseen {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--purple);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  font-style: normal;
+}
+.screensStart {
+  max-width: min(560px, calc(100vw - 40px));
+  pointer-events: none;
+}
+.screensStart > * {
+  pointer-events: auto;
+}
+.screensStart p {
+  max-width: 440px;
+  color: #6b7186;
+  line-height: 1.5;
+}
+.screensStart .example {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  text-align: start;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3d4258;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px #2722520f;
+}
+.screensStart .example:hover {
+  border-color: #c9bff5;
+  background: #faf8ff;
+}
+.screensStart .primary {
+  margin-top: 6px;
+}
+@media (max-width: 1040px) {
+  .tabs .sep {
+    margin: 0 1px;
+  }
+}
+@media (max-width: 759px) {
+  /* Keep both canvases reachable on a phone: the switch shows as two icons. */
+  .tabs button.view,
+  .tabs button:first-child {
+    display: flex;
+  }
+  .tabs button span {
+    display: none;
+  }
+  .tabs .sep {
+    display: none;
+  }
+  /* Four icons now share the header with the title. */
+  .tabs button {
+    padding: 0 6px;
+  }
+  .title span {
+    max-width: 21vw;
+  }
+  .screensStart .example:nth-of-type(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .tabs button {
+    padding: 0 4px;
+  }
+  .title span {
+    max-width: 17vw;
+  }
+}

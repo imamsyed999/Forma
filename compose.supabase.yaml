@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      SUPABASE_DB_URL: ${SUPABASE_DB_URL:?Set SUPABASE_DB_URL}
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET}
+      ORIGIN: https://${DOMAIN:?Set DOMAIN}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-}
+      ANTHROPIC_PREVIEW_EFFORT: ${ANTHROPIC_PREVIEW_EFFORT:-}
+      SONIOX_API_KEY: ${SONIOX_API_KEY:-}
+      SERVER_KEYS: ${SERVER_KEYS:-}
+      SERVER_MODELS: ${SERVER_MODELS:-}
+      PROVIDER_HOSTS: ${PROVIDER_HOSTS:-}
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+    ports: ["80:80", "443:443"]
+volumes:
+  tls:

@@ -1,0 +1,14 @@
+node_modules
+dist
+.data
+.env
+generated_images
+*.log
+test-results
+
+.vercel
+.env.*
+!.env.example
+.DS_Store
+.claude/settings.local.json
+videos

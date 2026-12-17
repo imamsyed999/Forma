@@ -1,0 +1,48 @@
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: forma
+      POSTGRES_USER: forma
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forma"]
+      interval: 5s
+      retries: 10
+    volumes:
+      - db:/var/lib/postgresql/data
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-}
+      ANTHROPIC_PREVIEW_EFFORT: ${ANTHROPIC_PREVIEW_EFFORT:-}
+      SONIOX_API_KEY: ${SONIOX_API_KEY:-}
+      SERVER_KEYS: ${SERVER_KEYS:-}
+      SERVER_MODELS: ${SERVER_MODELS:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PROVIDER_HOSTS: ${PROVIDER_HOSTS:-}
+      ORIGIN: https://${DOMAIN:?Set DOMAIN}
+      DATABASE_URL: postgres://forma:${POSTGRES_PASSWORD}@database:5432/forma
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+    ports: ["80:80", "443:443"]
+volumes:
+  db:
+  tls:

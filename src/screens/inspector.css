@@ -1,0 +1,784 @@
+/* Page, block and role editors in the side panel, and the rendered brief. Everything is scoped to .insp or .md. */
+.insp {
+  gap: 14px;
+}
+.insp section,
+.insSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.insp h3 {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #262a3f;
+  letter-spacing: -0.1px;
+}
+.insCount {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7a8096;
+  background: #f1f2f7;
+  border-radius: 10px;
+  padding: 1px 7px;
+  letter-spacing: 0;
+}
+
+/* Header: the page or block icon, its kind and its name. */
+.insHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.insHead > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.insHead small {
+  font-size: 11.5px;
+  font-weight: 560;
+  color: #7c8297;
+}
+.insHead h2 {
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+.insArt {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--purple);
+}
+.insLocked {
+  color: var(--purple);
+}
+.insCrumb {
+  align-self: flex-start;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 9px 0 5px;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #5b39d4;
+  background: var(--accent);
+  border-radius: 8px;
+}
+.insCrumb:hover {
+  background: #e7e0ff;
+}
+.insCrumb span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[dir='rtl'] .insFlip {
+  transform: scaleX(-1);
+}
+.insPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.insPair .btn {
+  width: 100%;
+  padding: 0 8px;
+}
+
+/* Toggle chips: roles that may open a page, flags of an item, settings to add. */
+.insOpts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.insOpt {
+  height: 28px;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 540;
+  color: #4c5268;
+  background: white;
+  border: 1px solid #dfe1ea;
+  border-radius: 14px;
+  max-width: 100%;
+}
+.insOpt span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.insOpt:hover {
+  background: #f7f6ff;
+  border-color: #cfc5f7;
+}
+.insOpt.on {
+  background: var(--accent);
+  border-color: #cdbffc;
+  color: #5733d6;
+}
+.insOpt.insNew {
+  border-style: dashed;
+  color: #5d6379;
+}
+.insOpt.insNew svg {
+  color: var(--purple);
+}
+.insOpt:active:not(:disabled) {
+  transform: none;
+}
+.insp .insOpt:disabled,
+.insp .insTick:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.insp .insOpt:disabled:not(.on) {
+  opacity: 0.6;
+}
+.insp small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* On and off switches. */
+.insSwitches {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.insSwitch {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #2f3348;
+  cursor: pointer;
+}
+.insSwitch + .insSwitch {
+  border-top: 1px solid var(--line);
+}
+.insSwitch small {
+  font-weight: 450;
+  margin-top: 2px;
+}
+.insSwitch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #d9dbe6;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.insSwitch input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #1c194633;
+  transition: transform 0.15s;
+}
+.insSwitch input:checked {
+  background: var(--purple);
+}
+.insSwitch input:checked::before {
+  transform: translateX(14px);
+}
+[dir='rtl'] .insSwitch input:checked::before {
+  transform: translateX(-14px);
+}
+.insSwitch input:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.insSwitch:has(input:disabled) {
+  cursor: default;
+}
+
+/* Lists of blocks, buttons and pages: a row opens its subject, small tools sit at the end. */
+.insList {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.insRow {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  min-width: 0;
+}
+.insRow + .insRow {
+  border-top: 1px solid var(--line);
+}
+.insp .insMain {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 0;
+  text-align: start;
+  white-space: normal;
+}
+.insRow:hover {
+  background: #f8f7ff;
+}
+.insMain:active:not(:disabled) {
+  transform: none;
+}
+.insGlyph {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #f3f1fe;
+  color: var(--purple);
+}
+.insText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.insText b {
+  font-size: 13px;
+  font-weight: 600;
+  color: #262a3f;
+  overflow-wrap: anywhere;
+}
+.insText small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.insEnd {
+  margin-inline-start: auto;
+  color: #a3a8ba;
+}
+.insTools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+  padding-inline-end: 6px;
+}
+.insMini {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 7px;
+  color: #6b7187;
+}
+.insMini:hover {
+  background: #eeeef6;
+  color: #2b2f45;
+}
+.insMini.insDanger:hover {
+  background: #fff0f3;
+  color: #c53555;
+}
+.insMini:disabled {
+  opacity: 0.28;
+}
+.insLink {
+  flex: none;
+  max-width: 46%;
+  height: 26px;
+  margin-inline-end: 8px;
+  padding: 0 8px 0 6px;
+  gap: 4px;
+  font-size: 12px;
+  color: #5b39d4;
+  background: var(--accent);
+  border-radius: 7px;
+}
+.insLink:hover {
+  background: #e7e0ff;
+}
+.insLink span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.insp .insAdd {
+  width: 100%;
+  border-style: dashed;
+  border-color: #cfc4f8;
+  color: #5b39d4;
+  background: #fbfaff;
+  box-shadow: none;
+}
+.insp .insAdd:hover {
+  background: #f5f2ff;
+  border-color: #b9a9f6;
+}
+.insGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.insGrid button {
+  flex-direction: column;
+  gap: 5px;
+  min-height: 62px;
+  padding: 9px 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: #3d4258;
+  white-space: normal;
+  text-align: center;
+}
+.insGrid button:hover {
+  background: #f7f6ff;
+  border-color: #d7cdfb;
+}
+.insGrid svg {
+  color: var(--purple);
+}
+.insEmpty {
+  font-size: 12.5px;
+  padding: 10px 12px;
+  background: #f8f8fb;
+  border-radius: 10px;
+}
+
+/* Items, settings and buttons of a block: compact rows of inputs. */
+.insItem {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  background: #f6f6fb;
+  border: 1px solid #eeeef5;
+  border-radius: 12px;
+  min-width: 0;
+}
+.insFields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.insRail {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-inline-end: -3px;
+}
+.insLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.insLine > input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.insLine > select {
+  flex: 0 1 42%;
+  min-width: 0;
+}
+.insp .insLine input,
+.insp .insLine select {
+  height: 34px;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+.insp .insLine select {
+  padding-inline-end: 4px;
+}
+.insItem .insOpt {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  border-radius: 12px;
+}
+
+.insItem .insOpts {
+  gap: 5px;
+}
+.insTarget > svg {
+  color: #9aa0b4;
+  margin-inline: 3px 1px;
+}
+.insTarget > select {
+  flex: 1;
+}
+.insSetting > input:last-of-type {
+  flex: 0.8 1 0;
+}
+.insp input:not([type='checkbox']):disabled,
+.insp select:disabled,
+.insp textarea:disabled {
+  background: #f7f7fc;
+  color: #4a4f66;
+  opacity: 1;
+}
+.insp textarea {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Roles. */
+.insIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 12px 6px 4px;
+}
+.insIntro p,
+.insHint {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.insRole {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.insRole.on {
+  border-color: #cdbffc;
+  box-shadow: 0 0 0 3px #7e59ff12;
+}
+.insp .insRole .insLine > input {
+  font-weight: 600;
+  color: #262a3f;
+}
+.insRole textarea {
+  min-height: 0;
+  padding: 7px 9px;
+  font-size: 12.5px;
+}
+.insAvatar {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.insView {
+  height: 30px;
+  padding: 0 10px;
+  gap: 5px;
+  flex: none;
+  font-size: 12px;
+  color: #4c5268;
+  border: 1px solid #dfe1ea;
+  border-radius: 15px;
+}
+.insView:hover {
+  background: #f7f6ff;
+  border-color: #cfc5f7;
+}
+.insView.on {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+.insInline {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.insp .insInline select {
+  flex: 1;
+  height: 32px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+.insRole .insList {
+  border-radius: 10px;
+}
+.insRole .insRow {
+  min-height: 40px;
+}
+.insp .insMeta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Who may open which page. */
+.insMatrix {
+  overflow-wrap: normal;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+.insMatrix table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.insMatrix thead th {
+  background: #f8f8fb;
+  padding: 8px 4px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4c5268;
+  vertical-align: bottom;
+  text-align: center;
+  min-width: 56px;
+}
+.insMatrix thead th:first-child {
+  text-align: start;
+  padding-inline-start: 10px;
+  min-width: 0;
+}
+.insMatrix thead th .insAvatar {
+  margin: 0 auto 4px;
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+.insMatrix thead th span:last-child {
+  font-size: 10.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.insMatrix tbody th,
+.insMatrix td {
+  border-top: 1px solid var(--line);
+  padding: 4px;
+}
+.insMatrix tbody th {
+  text-align: start;
+  font-weight: 500;
+}
+.insMatrix tbody th .insLink {
+  max-width: 100%;
+  height: auto;
+  min-height: 26px;
+  margin: 0;
+  padding: 3px 6px;
+  background: transparent;
+  color: #2f3348;
+  font-weight: 560;
+  text-align: start;
+  white-space: normal;
+}
+.insMatrix tbody th .insLink:hover {
+  background: var(--accent);
+  color: #5b39d4;
+}
+.insMatrix td {
+  text-align: center;
+}
+.insTick {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #e2e4ec;
+  background: white;
+  color: white;
+}
+.insTick:hover:not(:disabled) {
+  border-color: #b9a9f6;
+}
+.insTick.on {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.insTick.on.all {
+  background: #ece7ff;
+  border-color: #ddd3fc;
+  color: #7c5ce8;
+}
+.insDraft {
+  opacity: 0.55;
+}
+.insRole.insDraft,
+.insHead.insDraft .insArt {
+  border-style: dashed;
+}
+.insHead.insDraft .insArt {
+  border: 1px dashed #b9a9f6;
+}
+
+/* The brief: headings, paragraphs, nested lists and tables. Its panel is wider so that tables fit. */
+@media (min-width: 760px) {
+  .panel.brief {
+    width: 440px;
+  }
+}
+.md {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3c4057;
+  overflow-wrap: anywhere;
+}
+.md h1 {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  margin: 0 0 6px;
+}
+.md h2 {
+  font-size: 15.5px;
+  letter-spacing: -0.3px;
+  margin: 24px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.md h3 {
+  font-size: 13.5px;
+  letter-spacing: -0.1px;
+  margin: 18px 0 8px;
+  color: #2a2d42;
+}
+.md h4 {
+  font-size: 13px;
+  margin: 18px 0 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f6f4ff;
+  color: #3a2a8c;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md p {
+  white-space: normal;
+  margin: 6px 0;
+  color: #4e5268;
+  line-height: 1.55;
+}
+.md ul {
+  margin: 6px 0;
+  padding-inline-start: 18px;
+}
+.md li {
+  margin: 3px 0;
+  color: #4e5268;
+}
+.md li::marker {
+  color: #a996f3;
+}
+.md li ul {
+  margin: 3px 0;
+}
+.md strong {
+  color: #23263a;
+  font-weight: 640;
+}
+.mdCite {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #7a62da;
+  background: #f3f0ff;
+  border-radius: 5px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.mdTable {
+  overflow-x: auto;
+  margin: 8px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  scrollbar-width: thin;
+}
+.mdTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.mdTable th {
+  background: #f8f8fb;
+  font-weight: 600;
+  color: #43475d;
+  text-align: start;
+  vertical-align: bottom;
+}
+.mdTable th,
+.mdTable td {
+  padding: 6px 8px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.mdTable td {
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  color: #4e5268;
+  min-width: 44px;
+}
+.mdTable td:first-child {
+  color: #262a3f;
+  font-weight: 560;
+}
+.mdTable td.tick {
+  text-align: center;
+  color: var(--purple);
+  font-weight: 700;
+}
+@media print {
+  .md {
+    font-size: 11.5px;
+    color: #222;
+  }
+  .md h1,
+  .md h2,
+  .md h3,
+  .md h4 {
+    break-after: avoid;
+  }
+  .md h4 {
+    background: none;
+    padding: 0;
+    color: #222;
+  }
+  .mdTable {
+    overflow: visible;
+    break-inside: auto;
+  }
+  .mdTable tr {
+    break-inside: avoid;
+  }
+  .mdCite {
+    background: none;
+    padding: 0;
+  }
+}
+/* Quoted statements keep their rule on the reading side in Arabic too. */
+.insp blockquote {
+  border-left: 0;
+  border-inline-start: 2px solid #cbbdfb;
+}

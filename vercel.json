@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/api/:path(.*)", "destination": "/api?route=:path" }],
+  "functions": { "api/index.ts": { "maxDuration": 60, "includeFiles": "server/supabase-ca.crt" } }
+}
